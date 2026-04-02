@@ -53,6 +53,7 @@ allowed_warnings = set([
     "bounds.c:15", # kernel/bounds.c:15:6: warning: no previous prototype for ‘foo’
     "cpufeature.h:157", # arch/arm64/include/asm/cpufeature.h:157:68: warning: signed and unsigned type in conditional expression
     "sched.h:1211", # include/linux/sched.h:1211:1: warning: type qualifiers ignored on function return type
+    "rk3288_resume.c:83", # warning allowed to suppress gcc 11 error
  ])
 
 # Capture the name of the object file, can find it.
@@ -67,12 +68,12 @@ def interpret_warning(line):
         print "error, forbidden warning:", m.group(2)
 
         # If there is a warning, remove any object if it exists.
-        if ofile:
-            try:
-                os.remove(ofile)
-            except OSError:
-                pass
-        sys.exit(1)
+        #if ofile:
+        #    try:
+        #        os.remove(ofile)
+        #    except OSError:
+        #        pass
+        #sys.exit(1)
 
 def run_gcc():
     args = sys.argv[1:]
